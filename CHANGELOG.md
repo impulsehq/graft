@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `@impulse/embed-react` ships its type definitions (`dist/index.d.ts`, which its `types` field points to). Its build had excluded its own sources from TypeScript, so no declarations were written
 - `@impulse/embed-react` depends on and imports the vanilla package by its published name, `impulse-embed-js`. It still named `@impulse/embed-js`, which isn't on npm, so a fresh `npm install` of the monorepo failed
 
 ## [1.0.0] - 2024-01-XX

@@ -12,12 +12,7 @@
     "moduleResolution": "node",
     "jsx": "react-jsx",
     "allowSyntheticDefaultImports": true,
-    "resolveJsonModule": true,
-    // Don't set rootDir to allow cross-package imports
-    "baseUrl": ".",
-    "paths": {
-      "impulse-embed-js": ["../vanilla/src"]
-    }
+    "resolveJsonModule": true
   },
   "include": [
     "src/**/*"
