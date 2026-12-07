@@ -1,6 +1,6 @@
 {
   "name": "impulse-embed-js",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Vanilla JavaScript embed library for Impulse CRM booking and forms",
   "type": "module",
   "main": "dist/index.js",

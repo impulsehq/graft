@@ -1,11 +1,11 @@
-# @impulse/embed-react
+# impulse-embed-react
 
 React components and hooks for Impulse CRM booking and forms embeds. Built on top of `impulse-embed-js`.
 
 ## 🚀 Installation
 
 ```bash
-npm install @impulse/embed-react
+npm install impulse-embed-react
 ```
 
 **Peer Dependencies:**
@@ -20,7 +20,7 @@ npm install @impulse/embed-react
 Auto-detects mode based on whether children are provided:
 
 ```jsx
-import { ImpulseEmbed } from '@impulse/embed-react';
+import { ImpulseEmbed } from 'impulse-embed-react';
 
 // Inline mode (no children)
 <ImpulseEmbed
@@ -40,7 +40,7 @@ import { ImpulseEmbed } from '@impulse/embed-react';
 Dedicated inline component:
 
 ```jsx
-import { ImpulseInlineEmbed } from '@impulse/embed-react'
+import { ImpulseInlineEmbed } from 'impulse-embed-react'
 
 ;<ImpulseInlineEmbed
   url="https://your-crm.com/booking/consultation"
@@ -62,7 +62,7 @@ import { ImpulseInlineEmbed } from '@impulse/embed-react'
 Dedicated popup component with custom trigger elements:
 
 ```jsx
-import { ImpulsePopupEmbed } from '@impulse/embed-react';
+import { ImpulsePopupEmbed } from 'impulse-embed-react';
 
 // Button trigger
 <ImpulsePopupEmbed
@@ -112,7 +112,7 @@ import { ImpulsePopupEmbed } from '@impulse/embed-react';
 Advanced hook for custom implementations:
 
 ```jsx
-import { useImpulseEmbed } from '@impulse/embed-react'
+import { useImpulseEmbed } from 'impulse-embed-react'
 
 function CustomBookingForm() {
   const [selectedService, setSelectedService] = useState('')
@@ -297,7 +297,7 @@ function ConditionalEmbed() {
 
 ```jsx
 import styled from 'styled-components'
-import { ImpulseEmbed } from '@impulse/embed-react'
+import { ImpulseEmbed } from 'impulse-embed-react'
 
 const StyledEmbedContainer = styled.div`
   .impulse-popup-overlay {
@@ -326,7 +326,7 @@ function StyledBooking() {
 
 ```jsx
 import { css } from '@emotion/react'
-import { ImpulseEmbed } from '@impulse/embed-react'
+import { ImpulseEmbed } from 'impulse-embed-react'
 
 const embedStyles = css`
   border: 2px solid #3b82f6;
@@ -353,7 +353,7 @@ import {
   ImpulseInlineEmbedProps,
   ImpulsePopupEmbedProps,
   useImpulseEmbed,
-} from '@impulse/embed-react'
+} from 'impulse-embed-react'
 
 interface BookingFormProps {
   serviceId: string
@@ -430,7 +430,7 @@ const embed = new ImpulseEmbed({
 import dynamic from 'next/dynamic'
 
 const ImpulseEmbed = dynamic(
-  () => import('@impulse/embed-react').then((mod) => mod.ImpulseEmbed),
+  () => import('impulse-embed-react').then((mod) => mod.ImpulseEmbed),
   { ssr: false }
 )
 
@@ -449,7 +449,7 @@ export default function BookingPage() {
 ```jsx
 // src/components/BookingForm.js
 import React from 'react'
-import { ImpulseEmbed } from '@impulse/embed-react'
+import { ImpulseEmbed } from 'impulse-embed-react'
 
 const BookingForm = () => {
   if (typeof window === 'undefined') {

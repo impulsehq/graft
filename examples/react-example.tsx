@@ -4,7 +4,7 @@ import {
   ImpulseInlineEmbed,
   ImpulsePopupEmbed,
   useImpulseEmbed
-} from '@impulse/embed-react';
+} from 'impulse-embed-react';
 
 // example 1: universal component (auto-detects mode)
 export const UniversalEmbedExample: React.FC = () => {

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## impulse-embed-js 1.1.0, impulse-embed-react 1.0.0
+
+### Changed
+
+- The React package is published as `impulse-embed-react` (it was named `@impulse/embed-react`, which was never published), matching `impulse-embed-js`
+
 ### Added
 
 - Booking page messages: `onReady`, `onBooked` and `onRescheduled` callbacks for `impulse:booking:ready`, `impulse:booking:booked` and `impulse:booking:rescheduled`, with `BookingEventData` and `BookingReadyData` types
@@ -15,8 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `@impulse/embed-react` ships its type definitions (`dist/index.d.ts`, which its `types` field points to). Its build had excluded its own sources from TypeScript, so no declarations were written
-- `@impulse/embed-react` depends on and imports the vanilla package by its published name, `impulse-embed-js`. It still named `@impulse/embed-js`, which isn't on npm, so a fresh `npm install` of the monorepo failed
+- `impulse-embed-react` ships its type definitions (`dist/index.d.ts`, which its `types` field points to). Its build had excluded its own sources from TypeScript, so no declarations were written
+- `impulse-embed-react` depends on and imports the vanilla package by its published name, `impulse-embed-js`. It still named `@impulse/embed-js`, which isn't on npm, so a fresh `npm install` of the monorepo failed
 
 ## [1.0.0] - 2024-01-XX
 
