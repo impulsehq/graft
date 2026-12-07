@@ -1,3 +1,21 @@
+/** what a booking page sends when a booking is made or moved: the booking, never the guest */
+export interface BookingEventData {
+  /** the booking's id */
+  id: string
+  /** start time, ISO 8601 in UTC */
+  start: string
+  /** end time, ISO 8601 in UTC */
+  end: string
+  /** the time zone the guest booked in, e.g. 'Europe/London' */
+  timeZone: string
+}
+
+/** what a booking page sends once it has loaded */
+export interface BookingReadyData {
+  /** null when the page is shown, else why it can't be (e.g. the link was not found) */
+  error: string | null
+}
+
 export interface EmbedConfig {
   /** the URL of the booking/form to embed */
   url: string
@@ -19,6 +37,14 @@ export interface EmbedConfig {
   onClose?: () => void
   /** callback when form is submitted */
   onSubmit?: (data: any) => void
+  /** callback when a booking page has loaded, or shows an error in its place */
+  onReady?: (data: BookingReadyData) => void
+  /** callback when a booking is made on a booking page */
+  onBooked?: (data: BookingEventData) => void
+  /** callback when a booking is moved to a new time on a booking page */
+  onRescheduled?: (data: BookingEventData) => void
+  /** colour scheme for a booking page; sent as its `theme` query parameter */
+  theme?: 'light' | 'dark'
   /** additional query parameters to pass to the embed */
   params?: Record<string, string>
 }

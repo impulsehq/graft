@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Booking page messages: `onReady`, `onBooked` and `onRescheduled` callbacks for `impulse:booking:ready`, `impulse:booking:booked` and `impulse:booking:rescheduled`, with `BookingEventData` and `BookingReadyData` types
+- Inline embeds resize to a booking page's height (`impulse:booking:resize`), as they do for forms
+- `theme: 'light' | 'dark'` (and `data-impulse-theme`) to set a booking page's colour scheme
+
 ### Fixed
 
 - `@impulse/embed-react` ships its type definitions (`dist/index.d.ts`, which its `types` field points to). Its build had excluded its own sources from TypeScript, so no declarations were written

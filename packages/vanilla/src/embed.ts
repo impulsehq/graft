@@ -82,7 +82,7 @@ export class ImpulseEmbed implements EmbedInstance {
   }
 
   private createAndAppendIframe(parent: HTMLElement): void {
-    const embedUrl = buildEmbedUrl(this.config.url, this.config.params)
+    const embedUrl = buildEmbedUrl(this.config.url, this.embedParams())
 
     this.iframe = createIframe(embedUrl, {
       width: this.config.width,
@@ -93,6 +93,12 @@ export class ImpulseEmbed implements EmbedInstance {
 
     this.iframe.id = this.embedId
     parent.appendChild(this.iframe)
+  }
+
+  // a theme is the booking page's `theme` query parameter; one set in params wins
+  private embedParams(): Record<string, string> | undefined {
+    if (!this.config.theme) return this.config.params
+    return { theme: this.config.theme, ...this.config.params }
   }
 
   private createPopupOverlay(): HTMLElement {
@@ -163,8 +169,24 @@ export class ImpulseEmbed implements EmbedInstance {
         }
         break
       case 'impulse:form:resize':
+      case 'impulse:booking:resize':
         if (this.config.mode === 'inline' && this.iframe) {
           this.iframe.style.height = `${data.height}px`
+        }
+        break
+      case 'impulse:booking:ready':
+        if (this.config.onReady) {
+          this.config.onReady(data)
+        }
+        break
+      case 'impulse:booking:booked':
+        if (this.config.onBooked) {
+          this.config.onBooked(data)
+        }
+        break
+      case 'impulse:booking:rescheduled':
+        if (this.config.onRescheduled) {
+          this.config.onRescheduled(data)
         }
         break
     }
@@ -222,7 +244,7 @@ export class ImpulseEmbed implements EmbedInstance {
       return
     }
 
-    const embedUrl = buildEmbedUrl(this.config.url, this.config.params)
+    const embedUrl = buildEmbedUrl(this.config.url, this.embedParams())
     this.iframe.src = embedUrl
   }
 

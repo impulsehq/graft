@@ -1,8 +1,20 @@
 import { ImpulseEmbed } from './embed'
-import { EmbedConfig, EmbedInstance, PopupOptions } from './types'
+import {
+  BookingEventData,
+  BookingReadyData,
+  EmbedConfig,
+  EmbedInstance,
+  PopupOptions,
+} from './types'
 
 // export types
-export type { EmbedConfig, EmbedInstance, PopupOptions }
+export type {
+  BookingEventData,
+  BookingReadyData,
+  EmbedConfig,
+  EmbedInstance,
+  PopupOptions,
+}
 
 // export main class
 export { ImpulseEmbed }
@@ -27,6 +39,11 @@ function autoInit(): void {
       trigger: element.dataset.impulseTrigger,
       width: element.dataset.impulseWidth,
       height: element.dataset.impulseHeight,
+    }
+
+    const theme = element.dataset.impulseTheme
+    if (theme === 'light' || theme === 'dark') {
+      config.theme = theme
     }
 
     // parse additional parameters

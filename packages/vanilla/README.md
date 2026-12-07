@@ -71,6 +71,7 @@ const { ImpulseEmbed } = require('impulse-embed-js')
   data-impulse-mode="inline"
   data-impulse-container="#booking-container"
   data-impulse-height="600px"
+  data-impulse-theme="dark"
 ></script>
 ```
 
@@ -147,6 +148,10 @@ interface EmbedConfig {
   params?: Record<string, string> // URL parameters
   onLoad?: () => void // Load callback
   onSubmit?: (data: any) => void // Submit callback
+  onReady?: (data: { error: string | null }) => void // Booking page loaded
+  onBooked?: (data: BookingEventData) => void // Booking made
+  onRescheduled?: (data: BookingEventData) => void // Booking moved
+  theme?: 'light' | 'dark' // Booking page colour scheme
   onClose?: () => void // Close callback (popup only)
 }
 ```
@@ -177,6 +182,17 @@ window.addEventListener('message', (event) => {
       console.log('Close requested')
       break
     case 'impulse:form:resize':
+      console.log('New height:', event.data.data.height)
+      break
+    case 'impulse:booking:ready':
+      console.log('Booking page ready, error:', event.data.data.error)
+      break
+    case 'impulse:booking:booked':
+    case 'impulse:booking:rescheduled':
+      // { id, start, end, timeZone }: the booking, never the guest
+      console.log(event.data.type, event.data.data)
+      break
+    case 'impulse:booking:resize':
       console.log('New height:', event.data.data.height)
       break
   }
