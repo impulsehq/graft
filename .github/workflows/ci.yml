@@ -1,0 +1,36 @@
+name: CI
+
+# installs and builds both packages, and type-checks them, on every pull request and on main.
+# graft has no tests yet: this catches a broken install or build before it is published
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # vanilla first: react reads impulse-embed-js's built types
+      - run: npm run build
+      - name: Type-check
+        run: |
+          (cd packages/vanilla && npx tsc --noEmit -p tsconfig.json)
+          (cd packages/react && npx tsc --noEmit -p tsconfig.json)
+      # the react package's "types" field points here; a build that writes none would publish without types
+      - name: Check type definitions were written
+        run: test -f packages/vanilla/dist/index.d.ts && test -f packages/react/dist/index.d.ts

@@ -7,7 +7,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces",
+    "build": "npm run build -w packages/vanilla && npm run build -w packages/react",
     "dev": "npm run dev --workspaces",
     "test": "npm run test --workspaces",
     "clean": "npm run clean --workspaces",

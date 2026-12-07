@@ -34,7 +34,9 @@ export default [
         declaration: true,
         declarationDir: "dist",
         include: ["src/**/*"],
-        exclude: ["node_modules", "dist", "../**/*"],
+        // not "../**/*": from packages/react that also matches src, and typescript then compiles
+        // nothing, so babel strips the types and no .d.ts is written
+        exclude: ["node_modules", "dist"],
       }),
       babel({
         extensions: [...DEFAULT_EXTENSIONS, ".ts", ".tsx"],
