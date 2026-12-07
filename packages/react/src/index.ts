@@ -15,6 +15,8 @@ export type {
 
 // re-export types from vanilla package for convenience
 export type {
+  BookingEventData,
+  BookingReadyData,
   EmbedConfig,
   EmbedInstance,
   PopupOptions,

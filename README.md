@@ -145,7 +145,8 @@ function CustomBooking() {
 - Custom dimensions (width/height)
 - Custom CSS styling
 - URL parameters and query strings
-- Event callbacks (onLoad, onSubmit, onClose)
+- Event callbacks (onLoad, onSubmit, onClose, and onReady, onBooked, onRescheduled for booking pages)
+- Light or dark booking pages (`theme`)
 
 ### Communication
 
@@ -170,6 +171,10 @@ function CustomBooking() {
 | `params`    | `Record<string, string>` | URL parameters to pass                     | -         |
 | `onLoad`    | `() => void`             | Callback when embed loads                  | -         |
 | `onSubmit`  | `(data: any) => void`    | Callback when form is submitted            | -         |
+| `onReady`   | `(data) => void`         | Booking page loaded: `{ error }`, `null` when shown | - |
+| `onBooked`  | `(data) => void`         | Booking made: `{ id, start, end, timeZone }` | -       |
+| `onRescheduled` | `(data) => void`     | Booking moved: `{ id, start, end, timeZone }` | -      |
+| `theme`     | `'light' \| 'dark'`      | Booking page colour scheme (its `theme` parameter) | - |
 | `onClose`   | `() => void`             | Callback when popup closes                 | -         |
 
 ### Methods
@@ -201,6 +206,22 @@ Available event types:
 - `impulse:form:submit` - Form was submitted
 - `impulse:form:close` - User requested to close
 - `impulse:form:resize` - Content height changed
+- `impulse:booking:ready` - Booking page loaded: `{ error }`, `null` when it is shown, else why not
+- `impulse:booking:booked` - A booking was made: `{ id, start, end, timeZone }`
+- `impulse:booking:rescheduled` - A booking was moved: `{ id, start, end, timeZone }`
+- `impulse:booking:resize` - Booking page height changed: `{ height }` (inline embeds resize to it)
+
+Booking messages name the booking, never the guest: times are ISO 8601 in UTC, and `timeZone` is the one the guest booked in.
+
+```javascript
+createEmbed({
+  url: 'https://your-crm.com/shared/b/user/ada/intro-call',
+  mode: 'inline',
+  container: '#booking',
+  theme: 'dark',
+  onBooked: ({ id, start }) => console.log('Booked', id, 'at', start),
+})
+```
 
 ## 🎨 Styling
 
