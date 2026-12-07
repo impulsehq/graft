@@ -5,7 +5,7 @@ Powerful embed scripts and npm packages for integrating Impulse CRM booking and 
 ## 📦 Packages
 
 - **[impulse-embed-js](./packages/vanilla/)** - Vanilla JavaScript embed library
-- **[@impulse/embed-react](./packages/react/)** - React components and hooks
+- **[impulse-embed-react](./packages/react/)** - React components and hooks
 
 ## 🚀 Quick Start
 
@@ -67,7 +67,7 @@ const inlineEmbed = new ImpulseEmbed({
 #### Installation
 
 ```bash
-npm install @impulse/embed-react
+npm install impulse-embed-react
 ```
 
 #### Basic Usage
@@ -77,7 +77,7 @@ import {
   ImpulseEmbed,
   ImpulseInlineEmbed,
   ImpulsePopupEmbed,
-} from '@impulse/embed-react'
+} from 'impulse-embed-react'
 
 // Universal component (auto-detects mode)
 function App() {
@@ -102,7 +102,7 @@ function App() {
 #### Advanced Hook Usage
 
 ```jsx
-import { useImpulseEmbed } from '@impulse/embed-react'
+import { useImpulseEmbed } from 'impulse-embed-react'
 
 function CustomBooking() {
   const { containerRef, createInlineEmbed, reload } = useImpulseEmbed({
