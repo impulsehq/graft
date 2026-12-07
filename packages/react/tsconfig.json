@@ -16,7 +16,7 @@
     // Don't set rootDir to allow cross-package imports
     "baseUrl": ".",
     "paths": {
-      "@impulse/embed-js": ["../vanilla/src"]
+      "impulse-embed-js": ["../vanilla/src"]
     }
   },
   "include": [
