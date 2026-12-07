@@ -7,7 +7,7 @@ import { DEFAULT_EXTENSIONS } from "@babel/core";
 export default [
   {
     input: "src/index.ts",
-    external: ["react", "react-dom", "@impulse/embed-js"],
+    external: ["react", "react-dom", "impulse-embed-js"],
     output: [
       {
         file: "dist/index.js",

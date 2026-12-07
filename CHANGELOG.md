@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Inline embeds resize to a booking page's height (`impulse:booking:resize`), as they do for forms
 - `theme: 'light' | 'dark'` (and `data-impulse-theme`) to set a booking page's colour scheme
 
+### Fixed
+
+- `@impulse/embed-react` depends on and imports the vanilla package by its published name, `impulse-embed-js`. It still named `@impulse/embed-js`, which isn't on npm, so a fresh `npm install` of the monorepo failed
+
 ## [1.0.0] - 2024-01-XX
 
 ### Added
