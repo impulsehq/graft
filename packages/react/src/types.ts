@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { EmbedConfig as BaseEmbedConfig } from '@impulse/embed-js'
+import { EmbedConfig as BaseEmbedConfig } from 'impulse-embed-js'
 
 export interface ImpulseEmbedProps
   extends Omit<BaseEmbedConfig, 'container' | 'trigger'> {

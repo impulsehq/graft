@@ -4,7 +4,7 @@ Powerful embed scripts and npm packages for integrating Impulse CRM booking and 
 
 ## 📦 Packages
 
-- **[@impulse/embed-js](./packages/vanilla/)** - Vanilla JavaScript embed library
+- **[impulse-embed-js](./packages/vanilla/)** - Vanilla JavaScript embed library
 - **[@impulse/embed-react](./packages/react/)** - React components and hooks
 
 ## 🚀 Quick Start
@@ -15,7 +15,7 @@ Powerful embed scripts and npm packages for integrating Impulse CRM booking and 
 
 ```html
 <!-- Include the script -->
-<script src="https://cdn.jsdelivr.net/npm/@impulse/embed-js@latest/dist/index.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/impulse-embed-js@latest/dist/index.js"></script>
 
 <!-- Auto-initialization with data attributes -->
 <button
@@ -40,11 +40,11 @@ Powerful embed scripts and npm packages for integrating Impulse CRM booking and 
 #### NPM Installation
 
 ```bash
-npm install @impulse/embed-js
+npm install impulse-embed-js
 ```
 
 ```javascript
-import { ImpulseEmbed } from '@impulse/embed-js'
+import { ImpulseEmbed } from 'impulse-embed-js'
 
 // Popup mode
 const popupEmbed = new ImpulseEmbed({

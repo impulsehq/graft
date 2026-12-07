@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ImpulseEmbed } from '@impulse/embed-js';
+import { ImpulseEmbed } from 'impulse-embed-js';
 import { ImpulseInlineEmbedProps } from '../types';
 
 export const ImpulseInlineEmbed: React.FC<ImpulseInlineEmbedProps> = ({

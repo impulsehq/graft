@@ -61,7 +61,7 @@ Here's how to set up a new React project and test the example:
 3.  **Install Impulse Embed React package in your new project:**
     Navigate into your new React project directory (`my-react-app`) and install the necessary dependencies:
     ```bash
-    npm install @impulse/embed-react @impulse/embed-js
+    npm install @impulse/embed-react impulse-embed-js
     ```
 4.  **Integrate into your React app:**
     Modify your main React application component (e.g., `my-react-app/src/App.tsx`) to render the `ImpulseEmbedApp` component.

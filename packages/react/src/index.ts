@@ -18,7 +18,7 @@ export type {
   EmbedConfig,
   EmbedInstance,
   PopupOptions,
-} from '@impulse/embed-js'
+} from 'impulse-embed-js'
 
 // default export
 export { ImpulseEmbed as default } from './components/impulse-embed'

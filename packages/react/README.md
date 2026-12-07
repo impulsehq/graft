@@ -1,6 +1,6 @@
 # @impulse/embed-react
 
-React components and hooks for Impulse CRM booking and forms embeds. Built on top of `@impulse/embed-js`.
+React components and hooks for Impulse CRM booking and forms embeds. Built on top of `impulse-embed-js`.
 
 ## 🚀 Installation
 

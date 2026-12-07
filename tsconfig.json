@@ -20,7 +20,7 @@
     "outDir": "dist",
     "baseUrl": ".",
     "paths": {
-      "@impulse/embed-js": ["packages/vanilla/src"],
+      "impulse-embed-js": ["packages/vanilla/src"],
       "@impulse/embed-react": ["packages/react/src"]
     }
   },

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react'
-import { ImpulseEmbed, EmbedConfig, EmbedInstance } from '@impulse/embed-js'
+import { ImpulseEmbed, EmbedConfig, EmbedInstance } from 'impulse-embed-js'
 
 export const useImpulseEmbed = (
   config: Omit<EmbedConfig, 'container' | 'trigger'>
